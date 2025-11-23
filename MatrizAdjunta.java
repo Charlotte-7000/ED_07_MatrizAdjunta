@@ -11,7 +11,7 @@ public class MatrizAdjunta {
         Path archivoSalida = Paths.get("output.txt");
 
         try {
-            
+
             double[][] matriz = leerMatriz(archivoEntrada);
             
             StringBuilder reporte = new StringBuilder();
@@ -21,6 +21,7 @@ public class MatrizAdjunta {
             if (matriz.length != matriz[0].length) {
                 throw new Exception("La matriz debe ser cuadrada para calcular su Adjunta.");
             }
+
 
             double[][] adjunta = calcularAdjunta(matriz);
             
@@ -37,6 +38,7 @@ public class MatrizAdjunta {
         }
     }
 
+
     public static double[][] calcularAdjunta(double[][] matriz) {
         int n = matriz.length;
         double[][] adjunta = new double[n][n];
@@ -50,6 +52,7 @@ public class MatrizAdjunta {
                 double[][] subMatriz = crearSubMatriz(matriz, i, j);
 
                 double detMenor = determinante(subMatriz);
+
 
                 adjunta[j][i] = signo * detMenor;
             }
